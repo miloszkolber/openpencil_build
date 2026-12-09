@@ -29,6 +29,7 @@ The image SHALL be built from the source archive of the newest non-draft OpenPen
 
 - **WHEN** the source archive is extracted
 - **THEN** its `package.json` version matches the resolved release version
+- **AND** a relative source link to a regular file inside the archive is copied as a regular file
 - **AND** unsafe archive paths or links fail extraction
 
 ### Requirement: Dependency and base refresh
@@ -39,7 +40,7 @@ The build SHALL refresh runtime dependencies within the release's declared range
 
 - **WHEN** the image is built
 - **THEN** `bun update` runs before the package and server builds
-- **AND** the Cloud unit tests run after the update
+- **AND** the Cloud unit tests run after the package build provides the generated assets they need and before the final server and site builds
 - **AND** a dependency resolution or unit-test failure stops the build
 
 #### Scenario: Base images

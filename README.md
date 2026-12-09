@@ -14,7 +14,9 @@ The image workflow checks for a new upstream release every day at 04:17 UTC. It 
 
 Each check resolves the newest non-draft OpenPencil release by semver across stable and prerelease tags, then downloads that release commit's source archive. A beta newer than the latest stable is eligible. A scheduled run rebuilds only when that release's version or `latest` tag is missing; an unchanged release is reported and skipped. Manual dispatch can pin any published tag, including a beta, and always rebuilds on request.
 
-The build refreshes dependencies instead of trusting the release lockfile alone. It runs `bun update`, which keeps every dependency within the ranges declared by the release, then runs the Cloud unit tests before building the packages and server. Base images are resolved to linux/amd64 digests on every build. Dependabot proposes weekly updates for GitHub Actions and Docker base tags within their current major versions; major runtime changes are manual.
+The source extractor copies relative links to regular files inside the archive, including the release's crate license links, without creating symlinks on disk. It rejects escaping links, hard links and special files.
+
+The build refreshes dependencies instead of trusting the release lockfile alone. It runs `bun update` within the release's declared ranges, builds the packages and their generated assets, then runs the Cloud unit tests before bundling the final server and site. Base images are resolved to linux/amd64 digests on every build. Dependabot proposes weekly updates for GitHub Actions and Docker base tags within their current major versions; major runtime changes are manual.
 
 A candidate must pass the Cloud unit tests and a real smoke stack with PostgreSQL, SeaweedFS and the built server before publication. The smoke stack checks `/health`, `/ready` and the `/welcome` page.
 

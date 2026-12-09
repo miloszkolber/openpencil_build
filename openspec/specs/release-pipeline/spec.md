@@ -4,7 +4,7 @@
 
 Check for a new upstream release daily, rebuild only when it is not already published, and publish a checked candidate from the default branch with `latest` tracking the newest mainline build.
 
-Source: [workflow](../../../.github/workflows/cloud.yml), [release resolver](../../../scripts/resolve_release.py), [publisher](../../../scripts/publish.py), [Dependabot](../../../.github/dependabot.yml). Checks: Python policy tests, release discovery, smoke stack and published-manifest inspection.
+Source: [workflow](../../../.github/workflows/cloud.yml), [release resolver](../../../scripts/resolve_release.py), [publisher](../../../scripts/publish.py). Checks: Python policy tests, release discovery, smoke stack and published-manifest inspection.
 
 ## Requirements
 

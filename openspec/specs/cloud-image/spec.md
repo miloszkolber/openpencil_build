@@ -50,12 +50,6 @@ The build SHALL refresh runtime dependencies within the release's declared range
 - **AND** the Dockerfile used for the build references those digests
 - **AND** a missing or invalid digest fails the run instead of falling back to a mutable tag
 
-#### Scenario: Dependency monitoring
-
-- **WHEN** Dependabot evaluates the repository
-- **THEN** it proposes weekly GitHub Actions and Docker base-tag updates within the supported major versions
-- **AND** a major runtime or toolchain change remains a reviewed manual change
-
 ### Requirement: Pre-publication verification
 
 A candidate image SHALL pass unit tests and a real service smoke test before publication.

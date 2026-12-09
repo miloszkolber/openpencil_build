@@ -1,5 +1,9 @@
 # Maintenance state
 
+## Official image transition
+
+- The maintained deployment moved to the official OpenPencil Cloud 0.18.0 image and its native OAuth MCP. Downstream Cloud and MCP publication workflows are disabled, and scheduled Dependabot version updates were removed. The custom recipes and existing GHCR artifacts remain available for reference and recovery.
+
 ## 2026-12-09 catch-up review
 
 - Baseline: `v0.17.0` (`8524f1aa181aa7b28d8e5a3f5b3637b009af2d5f`). Reviewed the release notes for `v0.18.0-beta.1`, `v0.18.0-beta.2` and stable `v0.18.0` (`f70c35ac0fd8e16e005f13a22a39297849fd16cb`, release `471486948`). The stable release is the newest versioned release reviewed. The GitHub comparison counts 395 commits between the stable tags. Review covered release notes and the relevant build, collaboration, API and MCP source, not a commit-by-commit audit. The 44 commits from `v0.18.0` to upstream HEAD `d02150c0` and the nightly release are unreviewed and did not feed the build.
@@ -14,7 +18,7 @@
 - Merged Dependabot `#16` (deployment stack: SeaweedFS 4.56, AWS CLI 2.43.0, Mailpit 1.34.1) as `db05716` after validation and disposable testing with the new stack versions. Merged `#15` (the same SeaweedFS and AWS CLI bumps for Cloud smoke) as `a42e9d5` and `#14` (Playwright build base 1.65.2) as `4044456` after their rebased image and smoke checks passed.
 - The bridge image republished from `91fd854` as run `48324001982`, immutable tag `sha-91fd854cc26e`, digest `sha256:a7256d3e95295924c52d52d8acbbadf44339e9a88f9ea4b551b163a3300fb7ec`. Its lockfile carries `ws` `8.23.1` and `cross-spawn` `7.1.2`. The 33 Python tests, Markdown check, 8 docs tests, 4 strict OpenSpec validations, actionlint, and 10 bridge tests passed.
 
-## Scheduled dependency review
+## Historical scheduled dependency review
 
 - Upstream OpenPencil releases are checked daily by `scripts/resolve_release.py`; a build runs only when the version or `latest` is not already published.
 - Docker base tags are maintained through Dependabot and resolved to linux/amd64 digests by `scripts/bases.py`.
